@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grow a garden Codes-Dev Kritya</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <!-- or for PNG: -->
+    <!-- <link rel="icon" type="image/png" href="favicon.png"> -->
+</head>
+<body>
+<h1>Grow a Garden Codes (August 2025)</h1>
+<div class="codes-card">
+    <h2>Here are the codes you can use to get free rewards in Grow a Garden:</h2>
+    <input type="text" id="searchInput" placeholder="Search codes..." onkeyup="filterCodes()" style="margin-bottom:14px;width:100%;padding:8px 10px;border-radius:6px;border:1px solid #b3e5fc;font-size:1em;">
+    <ul class="codes-list" id="codesList">
+        <li>
+            <strong class="copy-code">torigate</strong>: Redeem for One Whispering Torii <span class="new">(NEW)</span>
+            <span style="font-size:0.9em;color:#888;margin-left:8px;">(Added: Aug 1, 2025)</span>
+            <button class="copy-btn" onclick="copyCode('torigate', this)">Copy</button>
+        </li>
+        <!-- Add more codes here if you want -->
+    </ul>
+    <p id="noCodesMsg" style="display:none;color:#b71c1c;text-align:center;">No codes found.</p>
+    <button onclick="copyAllCodes()" class="copy-btn" style="margin-bottom:10px;">Copy All Codes</button>
+</div>
+<h2>Expired Grow a Garden Codes</h2>
+<ul class="codes-list">
+    <li><span class="expired-code">LUNARGLOW10</span></li>
+    <!-- Add more expired codes here if you want -->
+</ul>
+<h2>How to Get More Rewards in Grow a Garden</h2>
+<p>Besides using codes, you can earn free rewards in Grow a Garden by completing daily quests and receiving high-priced crops (especially mutated ones) from friends. These are currently the only available methods for earning rewards. Are you enjoying Grow a Garden, and which seeds have you planted?</p>
+
+<script>
+function copyCode(code, btn) {
+    navigator.clipboard.writeText(code);
+    btn.textContent = "Copied!";
+    btn.classList.add("clicked");
+    setTimeout(() => {
+        btn.textContent = "Copy";
+        btn.classList.remove("clicked");
+    }, 1200);
+}
+
+function filterCodes() {
+    const input = document.getElementById('searchInput');
+    const filter = input.value.toLowerCase();
+    const ul = document.getElementById("codesList");
+    const li = ul.getElementsByTagName('li');
+    let anyVisible = false;
+
+    for (let i = 0; i < li.length; i++) {
+        const txtValue = li[i].textContent || li[i].innerText;
+        if (txtValue.toLowerCase().includes(filter)) {
+            li[i].style.display = "";
+            anyVisible = true;
+        } else {
+            li[i].style.display = "none";
+        }
+    }
+    document.getElementById('noCodesMsg').style.display = anyVisible ? "none" : "";
+}
+
+function copyAllCodes() {
+    const ul = document.getElementById("codesList");
+    const li = ul.getElementsByTagName('li');
+    let codes = [];
+    for (let i = 0; i < li.length; i++) {
+        if (li[i].style.display !== "none") {
+            const code = li[i].querySelector('.copy-code');
+            if (code) codes.push(code.textContent.trim());
+        }
+    }
+    if (codes.length > 0) {
+        navigator.clipboard.writeText(codes.join('\n'));
+        alert("All visible codes copied!");
+    } else {
+        alert("No codes to copy!");
+    }
+}
+</script>
+</body>
+</html>
